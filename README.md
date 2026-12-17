@@ -15,7 +15,7 @@ The API creates its required Postgres tables automatically on first use. Existin
 
 ### API and security
 
-- `POST /api/submissions`: accepts 1–10 image/video files, up to 50 MB total.
+- `POST /api/submissions`: accepts 1–10 image/video files, up to 4 MB total.
 - `POST /api/admin/login`: verifies the admin password and creates a server-side session.
 - `GET /api/admin/submissions`: returns submissions only to a signed-in admin.
 - `GET /api/admin/files/:id`: streams a private Blob file only to a signed-in admin.
