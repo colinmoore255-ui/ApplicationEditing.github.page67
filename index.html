@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <title>Editor application</title>
+    <meta name="description" content="Complete the editor application form.">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <button class="admin-trigger" id="admin-open" type="button">Admin</button>
+
+    <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+      <div class="admin-dialog-header">
+        <h2 id="admin-title">Admin</h2>
+        <button class="admin-close" id="admin-close" type="button" aria-label="Close admin panel">×</button>
+      </div>
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+      <form class="admin-login" id="admin-login">
+        <label for="admin-password">Admin password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="submit-button" type="submit">Sign in</button>
+      </form>
+      <section class="admin-content" id="admin-content" hidden aria-label="Application submissions">
+        <div class="admin-actions">
+          <button class="admin-secondary" id="admin-refresh" type="button">Refresh</button>
+          <button class="admin-secondary" id="admin-logout" type="button">Sign out</button>
+        </div>
+        <div id="admin-submissions" class="admin-submissions" aria-live="polite"></div>
+      </section>
+    </dialog>
+
+    <main>
+      <section class="application-card" aria-labelledby="form-heading">
+        <div class="card-heading">
+          <div>
+            <h1 id="form-heading">Editor application</h1>
+            <p class="form-intro-copy">Tell us about your editing experience and share examples of your work. We’re excited to see what you create.</p>
+          </div>
+          <span class="required-note"><span aria-hidden="true">*</span> Required</span>
+        </div>
+
+        <form id="application-form">
+          <div class="field-group">
+            <label class="question-label" for="editor-type">What type of editor are you? <span class="required-star" aria-hidden="true">*</span></label>
+            <p class="field-hint">Tell us what you enjoy creating or what you specialize in.</p>
+            <input id="editor-type" name="editorType" type="text" placeholder="e.g. short-form video editor" required>
+          </div>
+
+          <div class="field-group" role="radiogroup" aria-labelledby="role-question" aria-required="true">
+            <p class="question-label" id="role-question">What role do you want to be? <span class="required-star" aria-hidden="true">*</span></p>
+            <p class="field-hint">Choose the role that best fits you.</p>
+            <div class="role-options">
+              <label class="role-option">
+                <input type="radio" name="role" value="Editor" required>
+                <span class="radio-ui" aria-hidden="true"></span>
+                <span>Editor</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="Thumbnail Editor">
+                <span class="radio-ui" aria-hidden="true"></span>
+                <span>Thumbnail Editor</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="PfP Editor">
+                <span class="radio-ui" aria-hidden="true"></span>
+                <span>PfP Editor</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="All the above">
+                <span class="radio-ui" aria-hidden="true"></span>
+                <span>All the above</span>
+              </label>
+              <label class="role-option">
+                <input id="other-role-option" type="radio" name="role" value="Other">
+                <span class="radio-ui" aria-hidden="true"></span>
+                <span>Other</span>
+              </label>
+            </div>
+            <input class="other-role-input" id="other-role" name="otherRole" type="text" placeholder="Please specify" aria-label="Specify your other role" hidden>
+          </div>
+
+          <div class="field-group">
+            <label class="question-label" for="software">What editing software do you use? <span class="required-star" aria-hidden="true">*</span></label>
+            <input id="software" name="software" type="text" placeholder="e.g. DaVinci Resolve, Premiere Pro" required>
+          </div>
+
+          <div class="field-group">
+            <label class="question-label" for="experience">How long have you been editing for? <span class="required-star" aria-hidden="true">*</span></label>
+            <input id="experience" name="experience" type="text" placeholder="e.g. 2 years" required>
+          </div>
+
+          <div class="field-group upload-group" role="group" aria-labelledby="work-files-question">
+            <p class="question-label" id="work-files-question">Upload videos or images of your work <span class="required-star" aria-hidden="true">*</span></p>
+            <p class="field-hint">Share examples that show your style. You can select multiple images and videos.</p>
+            <label class="upload-box" for="work-files">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span class="upload-title">Choose files to upload</span>
+              <span class="upload-types">Images and videos · Multiple files allowed</span>
+              <input id="work-files" name="workFiles" type="file" accept="image/*,video/*" multiple required>
+            </label>
+            <ul id="file-list" class="file-list" aria-live="polite"></ul>
+          </div>
+
+          <p class="privacy-note"><span aria-hidden="true">ⓘ</span> Your application and files are stored securely and are only available to signed-in admins.</p>
+          <button class="submit-button" type="submit">Submit <span aria-hidden="true">→</span></button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        <span>Thanks for taking the time to apply.</span>
+      </footer>
+    </main>
+  </body>
+</html>
