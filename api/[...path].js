@@ -6,7 +6,7 @@ import { get, put, del } from "@vercel/blob";
 export const config = { api: { bodyParser: false } };
 export const maxDuration = 60;
 
-const MAX_BYTES = 50 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const MAX_FILES = 10;
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const ROLES = new Set(["Editor", "Thumbnail Editor", "PfP Editor", "All the above", "Other"]);
