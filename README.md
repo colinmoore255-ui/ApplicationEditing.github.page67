@@ -1,18 +1,29 @@
 # Editor application
 
-## Run locally
+## Deploy on Vercel
 
-1. Copy `.env.example` to `.env`.
-2. Set `ADMIN_PASSWORD` to a unique, random password of at least 16 characters. Do not commit `.env`.
-3. Run `npm start` with Node.js 22.5 or later.
-4. Open `http://localhost:8000` and use **Admin** to sign in.
+This project is a static frontend plus Vercel Node.js Functions under `api/`. It uses Neon Postgres for durable application records, Vercel Blob (private access) for uploaded work samples, and an HTTP-only admin session cookie.
 
-The four-digit code `5439` is not used for admin access: it is too short to protect real submissions. Admin authentication is handled on the server, with failed-login throttling and an HTTP-only session cookie.
+### One-time setup
 
-## Stored data and limits
+1. Connect a Neon Postgres database to this Vercel project through the Vercel Marketplace. Ensure `DATABASE_URL` is available in Production and Preview.
+2. Create a **private** Vercel Blob store and connect it to this project. Keep the generated Blob credentials private.
+3. Add `ADMIN_PASSWORD` in Vercel Environment Variables. Use a unique password with at least 16 characters. Never commit it to GitHub.
+4. Redeploy after the storage integrations and environment variables are connected.
 
-Submissions are saved in `data/submissions.sqlite`; uploaded files are stored under `data/uploads/` and are only downloadable through the authenticated admin panel. Each submission accepts up to 10 image/video files, with a combined request limit of 50 MB. Back up the entire `data/` directory to preserve submissions and uploads.
+The API creates its required Postgres tables automatically on first use. Existing SQLite data in a local `data/` folder is not migrated automatically; export/import it separately if it contains applications that must be retained.
 
-For deployment, set `ADMIN_PASSWORD` in the hosting provider's secret/environment settings, serve the site over HTTPS, and attach persistent storage for `data/`. Do not expose the database or uploads directory as static web files.
+### API and security
 
-GitHub Pages can host only the static page and cannot run this application's Node.js API. To accept submissions or use the admin panel, deploy `server.js` to a Node.js host with persistent storage; the page's `/api/...` requests must be routed to that server. A GitHub Pages-only deployment will show a message explaining that the application server is unavailable.
+- `POST /api/submissions`: accepts 1–10 image/video files, up to 50 MB total.
+- `POST /api/admin/login`: verifies the admin password and creates a server-side session.
+- `GET /api/admin/submissions`: returns submissions only to a signed-in admin.
+- `GET /api/admin/files/:id`: streams a private Blob file only to a signed-in admin.
+- `POST /api/admin/logout`: revokes the current session.
+- `GET /api/health`: reports whether required services are configured (never returns secrets).
+
+Submissions and sessions are stored in Postgres. Uploaded files are stored in a private Blob store; they are not public URLs. The API enforces file-type and size limits, validates form fields, and rate-limits repeated failed admin logins.
+
+## Local legacy server
+
+The original `server.js` remains available for local SQLite testing with Node.js 22.5 or later. Copy `.env.example` to `.env`, set a strong `ADMIN_PASSWORD`, and run `npm start`. This local SQLite mode is separate from the Vercel Postgres/Blob deployment.
