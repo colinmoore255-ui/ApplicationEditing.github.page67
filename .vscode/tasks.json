@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start editor application server",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"start-server.sh"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
